@@ -4,69 +4,69 @@ import java.util.Random;
 
 public class Main {
 
-    private static final ArrayGenerator<Integer> sortedArrayGenerator = length -> {
-        Integer[] array = new Integer[length];
+    private static final ArrayGenerator<String> sortedArrayGenerator = length -> {
+        String[] array = new String[length];
         for (int i = 0; i < length; i++) {
-            array[i] = i;
+            array[i] = String.valueOf(i);
         }
         return array;
     };
 
-    private static final ArrayGenerator<Integer> invertedArrayGenerator = length -> {
-        Integer[] array = new Integer[length];
+    private static final ArrayGenerator<String> invertedArrayGenerator = length -> {
+        String[] array = new String[length];
         for (int i = 0; i < length; i++) {
-            array[i] = length - 1 - i;
+            array[i] = String.valueOf(length - 1 - i);
         }
         return array;
     };
 
-    private static final ArrayGenerator<Integer> randomArrayGenerator = length -> {
+    private static final ArrayGenerator<String> randomArrayGenerator = length -> {
         Random random = new Random();
-        Integer[] array = new Integer[length];
+        String[] array = new String[length];
         for (int i = 0; i < length; i++) {
-            array[i] = random.nextInt(length);
+            array[i] = String.valueOf(random.nextInt(length));
         }
         return array;
     };
 
-    private static final QuickSort<Integer> highPivotQuickSort = array -> {
+    private static final QuickSort<String> highPivotQuickSort = array -> {
         quickSortHigh(array, 0, array.length - 1);
     };
 
-    private static final QuickSort<Integer> lowPivotQuickSort = array -> {
+    private static final QuickSort<String> lowPivotQuickSort = array -> {
         quickSortLow(array, 0, array.length - 1);
     };
 
-    private static final QuickSort<Integer> randomPivotQuickSort = array -> {
+    private static final QuickSort<String> randomPivotQuickSort = array -> {
         quickSortRandom(array, 0, array.length - 1);
     };
 
-    public static QuickSort<Integer> getHighPivotQuickSort() {
+    public static QuickSort<String> getHighPivotQuickSort() {
         return highPivotQuickSort;
     }
 
-    public static QuickSort<Integer> getLowPivotQuickSort() {
+    public static QuickSort<String> getLowPivotQuickSort() {
         return lowPivotQuickSort;
     }
 
-    public static QuickSort<Integer> getRandomPivotQuickSort() {
+    public static QuickSort<String> getRandomPivotQuickSort() {
         return randomPivotQuickSort;
     }
 
-    public static ArrayGenerator<Integer> getSortedArrayGenerator() {
+    public static ArrayGenerator<String> getSortedArrayGenerator() {
         return sortedArrayGenerator;
     }
 
-    public static ArrayGenerator<Integer> getInvertedArrayGenerator() {
+    public static ArrayGenerator<String> getInvertedArrayGenerator() {
         return invertedArrayGenerator;
     }
 
-    public static ArrayGenerator<Integer> getRandomArrayGenerator() {
+    public static ArrayGenerator<String> getRandomArrayGenerator() {
         return randomArrayGenerator;
     }
 
     public static void main(String[] args) {
-        final SortingTester<Integer> tester = new SortingTester<>();
+        final SortingTester<String> tester = new SortingTester<>();
 
         tester.testSorting(sortedArrayGenerator, highPivotQuickSort);
         tester.testSorting(sortedArrayGenerator, lowPivotQuickSort);
@@ -81,7 +81,7 @@ public class Main {
         tester.testSorting(randomArrayGenerator, randomPivotQuickSort);
     }
 
-    private static void quickSortHigh(Integer[] arr, int low, int high) {
+    private static void quickSortHigh(String[] arr, int low, int high) {
         if (low < high) {
             int pi = partitionHigh(arr, low, high);
             quickSortHigh(arr, low, pi - 1);
@@ -89,11 +89,11 @@ public class Main {
         }
     }
 
-    private static int partitionHigh(Integer[] arr, int low, int high) {
-        int pivot = arr[high];
+    private static int partitionHigh(String[] arr, int low, int high) {
+        String pivot = arr[high];
         int i = low - 1;
         for (int j = low; j < high; j++) {
-            if (arr[j] <= pivot) {
+            if (arr[j].compareTo(pivot) <= 0) {
                 i++;
                 swap(arr, i, j);
             }
@@ -102,7 +102,7 @@ public class Main {
         return i + 1;
     }
 
-    private static void quickSortLow(Integer[] arr, int low, int high) {
+    private static void quickSortLow(String[] arr, int low, int high) {
         if (low < high) {
             int pi = partitionLow(arr, low, high);
             quickSortLow(arr, low, pi - 1);
@@ -110,11 +110,11 @@ public class Main {
         }
     }
 
-    private static int partitionLow(Integer[] arr, int low, int high) {
-        int pivot = arr[low];
+    private static int partitionLow(String[] arr, int low, int high) {
+        String pivot = arr[low];
         int i = high + 1;
         for (int j = high; j > low; j--) {
-            if (arr[j] >= pivot) {
+            if (arr[j].compareTo(pivot) >= 0) {
                 i--;
                 swap(arr, i, j);
             }
@@ -123,7 +123,7 @@ public class Main {
         return i - 1;
     }
 
-    private static void quickSortRandom(Integer[] arr, int low, int high) {
+    private static void quickSortRandom(String[] arr, int low, int high) {
         if (low < high) {
             int pi = partitionRandom(arr, low, high);
             quickSortRandom(arr, low, pi - 1);
@@ -131,14 +131,14 @@ public class Main {
         }
     }
 
-    private static int partitionRandom(Integer[] arr, int low, int high) {
+    private static int partitionRandom(String[] arr, int low, int high) {
         int pivotIndex = new Random().nextInt(high - low + 1) + low;
         swap(arr, pivotIndex, high);
         return partitionHigh(arr, low, high);
     }
 
-    private static void swap(Integer[] arr, int i, int j) {
-        int temp = arr[i];
+    private static void swap(String[] arr, int i, int j) {
+        String temp = arr[i];
         arr[i] = arr[j];
         arr[j] = temp;
     }
