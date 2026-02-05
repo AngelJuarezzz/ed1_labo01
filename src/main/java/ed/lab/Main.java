@@ -3,53 +3,43 @@ package ed.lab;
 import java.util.Random;
 
 public class Main {
+
     private static final ArrayGenerator<Integer> sortedArrayGenerator = length -> {
         Integer[] array = new Integer[length];
-
         for (int i = 0; i < length; i++) {
             array[i] = i;
         }
-
         return array;
     };
-
-
-
-
-    // Reemplácelo por una función lambda
 
     private static final ArrayGenerator<Integer> invertedArrayGenerator = length -> {
         Integer[] array = new Integer[length];
-
         for (int i = 0; i < length; i++) {
-            array[i] = length-i;
+            array[i] = length - 1 - i;
         }
-
         return array;
     };
-
-
-
-    // Reemplácelo por una función lambda
 
     private static final ArrayGenerator<Integer> randomArrayGenerator = length -> {
         Random random = new Random();
         Integer[] array = new Integer[length];
-
         for (int i = 0; i < length; i++) {
-            array[i] = i;
+            array[i] = random.nextInt(length);
         }
-
         return array;
-
     };
-    // Reemplácelo por una función lambda
 
-    private static final QuickSort<Integer> highPivotQuickSort = null; // Reemplácelo por una referencia a un método
+    private static final QuickSort<Integer> highPivotQuickSort = array -> {
+        quickSortHigh(array, 0, array.length - 1);
+    };
 
-    private static final QuickSort<Integer> lowPivotQuickSort = null; // Reemplácelo por una referencia a un método
+    private static final QuickSort<Integer> lowPivotQuickSort = array -> {
+        quickSortLow(array, 0, array.length - 1);
+    };
 
-    private static final QuickSort<Integer> randomPivotQuickSort = null; // Reemplácelo por una referencia a un método
+    private static final QuickSort<Integer> randomPivotQuickSort = array -> {
+        quickSortRandom(array, 0, array.length - 1);
+    };
 
     public static QuickSort<Integer> getHighPivotQuickSort() {
         return highPivotQuickSort;
@@ -78,31 +68,78 @@ public class Main {
     public static void main(String[] args) {
         final SortingTester<Integer> tester = new SortingTester<>();
 
-        System.out.println("Ordenando un arreglo ordenado:");
-        System.out.println("\tUtilizando el último elemento como pivote: ");
         tester.testSorting(sortedArrayGenerator, highPivotQuickSort);
-        System.out.println("\tUtilizando el primer elemento como pivote: ");
         tester.testSorting(sortedArrayGenerator, lowPivotQuickSort);
-        System.out.println("\tUtilizando un elemento aleatorio como pivote: ");
         tester.testSorting(sortedArrayGenerator, randomPivotQuickSort);
-        System.out.println("================================");
 
-        System.out.println("Ordenando un arreglo invertido:");
-        System.out.println("\tUtilizando el último elemento como pivote: ");
         tester.testSorting(invertedArrayGenerator, highPivotQuickSort);
-        System.out.println("\tUtilizando el primer elemento como pivote: ");
         tester.testSorting(invertedArrayGenerator, lowPivotQuickSort);
-        System.out.println("\tUtilizando un elemento aleatorio como pivote: ");
         tester.testSorting(invertedArrayGenerator, randomPivotQuickSort);
-        System.out.println("================================");
 
-        System.out.println("Ordenando un arreglo aleatorio:");
-        System.out.println("\tUtilizando el último elemento como pivote: ");
         tester.testSorting(randomArrayGenerator, highPivotQuickSort);
-        System.out.println("\tUtilizando el primer elemento como pivote: ");
         tester.testSorting(randomArrayGenerator, lowPivotQuickSort);
-        System.out.println("\tUtilizando un elemento aleatorio como pivote: ");
         tester.testSorting(randomArrayGenerator, randomPivotQuickSort);
-        System.out.println("================================");
+    }
+
+    private static void quickSortHigh(Integer[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partitionHigh(arr, low, high);
+            quickSortHigh(arr, low, pi - 1);
+            quickSortHigh(arr, pi + 1, high);
+        }
+    }
+
+    private static int partitionHigh(Integer[] arr, int low, int high) {
+        int pivot = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; j++) {
+            if (arr[j] <= pivot) {
+                i++;
+                swap(arr, i, j);
+            }
+        }
+        swap(arr, i + 1, high);
+        return i + 1;
+    }
+
+    private static void quickSortLow(Integer[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partitionLow(arr, low, high);
+            quickSortLow(arr, low, pi - 1);
+            quickSortLow(arr, pi + 1, high);
+        }
+    }
+
+    private static int partitionLow(Integer[] arr, int low, int high) {
+        int pivot = arr[low];
+        int i = high + 1;
+        for (int j = high; j > low; j--) {
+            if (arr[j] >= pivot) {
+                i--;
+                swap(arr, i, j);
+            }
+        }
+        swap(arr, i - 1, low);
+        return i - 1;
+    }
+
+    private static void quickSortRandom(Integer[] arr, int low, int high) {
+        if (low < high) {
+            int pi = partitionRandom(arr, low, high);
+            quickSortRandom(arr, low, pi - 1);
+            quickSortRandom(arr, pi + 1, high);
+        }
+    }
+
+    private static int partitionRandom(Integer[] arr, int low, int high) {
+        int pivotIndex = new Random().nextInt(high - low + 1) + low;
+        swap(arr, pivotIndex, high);
+        return partitionHigh(arr, low, high);
+    }
+
+    private static void swap(Integer[] arr, int i, int j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
     }
 }
